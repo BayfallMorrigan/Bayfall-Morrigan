@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Should We Admire in Quantitative Finance? | Bayfall Morrigan</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta name="description" content="We spend a lot of time evaluating what models claim and surprisingly little time evaluating how those claims could fail. Before I care about how a model works, I want to know three things: what would prove it wrong, where exactly its claims stop, and whether it generates testable expectations or only explanations. Everything else comes after.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="author" content="Aidan Ronan">
+<link rel="canonical" href="https://bayfallmorrigan.com/what-should-we-admire-in-quantitative-finance">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://bayfallmorrigan.com/what-should-we-admire-in-quantitative-finance">
+<meta property="og:title" content="What Should We Admire in Quantitative Finance? | Bayfall Morrigan">
+<meta property="og:description" content="We spend a lot of time evaluating what models claim and surprisingly little time evaluating how those claims could fail. Before I care about how a model works, I want to know three things: what would prove it wrong, where exactly its claims stop, and whether it generates testable expectations or only explanations. Everything else comes after.">
+<meta property="og:site_name" content="Bayfall Morrigan">
+<meta property="og:image" content="https://bayfallmorrigan.com/article4.jpg">
+<meta property="og:image:width" content="1296">
+<meta property="og:image:height" content="768">
+<meta property="og:image:alt" content="What Should We Admire in Quantitative Finance?">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-07-07">
+<meta property="article:author" content="https://www.linkedin.com/in/aidan-ronan-97a610402/">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What Should We Admire in Quantitative Finance? | Bayfall Morrigan">
+<meta name="twitter:description" content="We spend a lot of time evaluating what models claim and surprisingly little time evaluating how those claims could fail. Before I care about how a model works, I want to know three things: what would prove it wrong, where exactly its claims stop, and whether it generates testable expectations or only explanations. Everything else comes after.">
+<meta name="twitter:image" content="https://bayfallmorrigan.com/article4.jpg">
+<meta name="twitter:image:alt" content="What Should We Admire in Quantitative Finance?">
+
+<!-- Structured Data (JSON-LD) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://bayfallmorrigan.com/what-should-we-admire-in-quantitative-finance#article",
+      "headline": "What Should We Admire in Quantitative Finance?",
+      "description": "We spend a lot of time evaluating what models claim and surprisingly little time evaluating how those claims could fail. Before I care about how a model works, I want to know three things: what would prove it wrong, where exactly its claims stop, and whether it generates testable expectations or only explanations. Everything else comes after.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://bayfallmorrigan.com/article4.jpg",
+        "width": 1296,
+        "height": 768
+      },
+      "datePublished": "2026-07-07",
+      "inLanguage": "en-US",
+      "author": {
+        "@id": "https://bayfallmorrigan.com/#aidanronan"
+      },
+      "publisher": {
+        "@id": "https://bayfallmorrigan.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://bayfallmorrigan.com/what-should-we-admire-in-quantitative-finance#webpage"
+      },
+      "isPartOf": {
+        "@id": "https://bayfallmorrigan.com/writing#webpage"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://bayfallmorrigan.com/what-should-we-admire-in-quantitative-finance#webpage",
+      "url": "https://bayfallmorrigan.com/what-should-we-admire-in-quantitative-finance",
+      "name": "What Should We Admire in Quantitative Finance? | Bayfall Morrigan",
+      "description": "We spend a lot of time evaluating what models claim and surprisingly little time evaluating how those claims could fail. Before I care about how a model works, I want to know three things: what would prove it wrong, where exactly its claims stop, and whether it generates testable expectations or only explanations. Everything else comes after.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://bayfallmorrigan.com/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://bayfallmorrigan.com/what-should-we-admire-in-quantitative-finance#breadcrumb"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://bayfallmorrigan.com/#aidanronan",
+      "name": "Aidan Ronan",
+      "jobTitle": "Founder and Chief Executive Officer",
+      "url": "https://bayfallmorrigan.com/team",
+      "sameAs": [
+        "https://www.linkedin.com/in/aidan-ronan-97a610402/"
+      ],
+      "worksFor": {
+        "@id": "https://bayfallmorrigan.com/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://bayfallmorrigan.com/#organization",
+      "name": "Bayfall Morrigan",
+      "url": "https://bayfallmorrigan.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://bayfallmorrigan.com/morriganlogo.png"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://bayfallmorrigan.com/#website",
+      "url": "https://bayfallmorrigan.com/",
+      "name": "Bayfall Morrigan",
+      "publisher": {
+        "@id": "https://bayfallmorrigan.com/#organization"
+      },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://bayfallmorrigan.com/what-should-we-admire-in-quantitative-finance#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Bayfall Morrigan",
+          "item": "https://bayfallmorrigan.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Writing",
+          "item": "https://bayfallmorrigan.com/writing"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "What Should We Admire in Quantitative Finance?",
+          "item": "https://bayfallmorrigan.com/what-should-we-admire-in-quantitative-finance"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black:   #080808;
+  --white:   #f0ede8;
+  --off:     #ffffff;
+  --mid:     #7a7670;
+  --rule:    #ccc9c2;
+  --rule-dk: #1a1a1a;
+  --rule2:   #2a2824;
+  --display: 'Cormorant Garamond', Georgia, serif;
+  --body:    'EB Garamond', Georgia, serif;
+  --header-h: 72px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #ffffff;
+  color: var(--black);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ─── HEADER (matches homepage site header) ─── */
+header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: var(--black);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 64px;
+  height: var(--header-h);
+}
+
+.logo-img {
+  height: 56px;
+  width: auto;
+  display: block;
+  filter: invert(1) brightness(0.7);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.header-right a {
+  font-family: var(--body);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+  transition: color 0.25s, border-color 0.25s;
+}
+
+.header-right a:hover,
+.header-right a[aria-current="page"] {
+  color: rgba(255,255,255,0.85);
+  border-color: rgba(255,255,255,0.35);
+}
+
+/* Six nav items: tighten spacing on tablet widths so the nav fits beside the logo. */
+@media (min-width: 601px) and (max-width: 960px) {
+  .header-right { gap: 24px; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* FOOTER */
+footer {
+  background: var(--black);
+  border-top: 1px solid var(--rule-dk);
+  padding: 28px 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer-name {
+  font-family: var(--display);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: rgba(255,255,255,0.22);
+  text-decoration: none;
+}
+
+.footer-disclaimer {
+  font-family: var(--body);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: rgba(255,255,255,0.22);
+  max-width: 520px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.footer-copy {
+  font-family: var(--body);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: rgba(255,255,255,0.14);
+}
+
+/* HAMBURGER */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+  z-index: 200;
+}
+
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 1px;
+  background: rgba(255,255,255,0.6);
+  transition: transform 0.3s, opacity 0.3s;
+  transform-origin: center;
+}
+
+.hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 64px;
+  left: 0; right: 0;
+  background: var(--black);
+  border-bottom: 1px solid var(--rule-dk);
+  flex-direction: column;
+  padding: 24px 20px 32px;
+  gap: 0;
+  z-index: 99;
+  transform: translateY(-8px);
+  opacity: 0;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.mobile-menu.open {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-menu a {
+  font-family: var(--body);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+  text-decoration: none;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rule-dk);
+  transition: color 0.2s;
+}
+
+.mobile-menu a:last-child { border-bottom: none; }
+.mobile-menu a:hover { color: var(--white); }
+
+/* ─── PAGE BAND (dark title band under the header) ─── */
+.page-band {
+  background: var(--black);
+  color: var(--white);
+  padding: calc(var(--header-h) + 96px) 64px 72px;
+}
+
+.page-band-inner { max-width: 1000px; margin: 0 auto; }
+
+.page-label {
+  display: inline-block;
+  font-family: var(--body);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  text-decoration: none;
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.2s forwards;
+}
+
+a.page-label:hover { color: rgba(255,255,255,0.75); }
+
+.page-title {
+  font-family: var(--display);
+  font-size: clamp(34px, 4.2vw, 60px);
+  font-weight: 300;
+  line-height: 1.14;
+  letter-spacing: 0.01em;
+  color: var(--white);
+  max-width: 920px;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.45s forwards;
+}
+
+.page-sub {
+  margin-top: 28px;
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.95;
+  color: rgba(255,255,255,0.55);
+  max-width: 580px;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.7s forwards;
+}
+
+.page-meta {
+  margin-top: 32px;
+  font-family: var(--body);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  opacity: 0;
+  animation: fadeUp 1s ease 0.7s forwards;
+}
+
+/* ─── ESSAY HERO: cover photo behind the title, homepage hero overlay ─── */
+.essay-hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: calc(var(--header-h) + 64px) 64px 84px;
+  overflow: hidden;
+  background: var(--black);
+  color: var(--white);
+}
+
+.essay-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+
+.essay-hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(8,8,8,0.95) 0%,
+    rgba(8,8,8,0.60) 40%,
+    rgba(8,8,8,0.20) 100%
+  );
+}
+
+.essay-hero .page-band-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+/* ─── ESSAY ─── */
+
+.essay-body {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 72px 32px 120px;
+  box-sizing: content-box;
+}
+
+.essay-body p {
+  font-family: var(--body);
+  font-size: 19px;
+  line-height: 1.85;
+  color: var(--black);
+  opacity: 0.86;
+  margin-bottom: 26px;
+}
+
+.essay-body h2 {
+  font-family: var(--display);
+  font-size: clamp(28px, 2.6vw, 34px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: var(--black);
+  margin: 64px 0 24px;
+  padding-top: 40px;
+  border-top: 1px solid var(--rule);
+}
+
+.essay-body ol {
+  margin: 0 0 26px 1.4em;
+}
+
+.essay-body li {
+  font-family: var(--body);
+  font-size: 19px;
+  line-height: 1.85;
+  color: var(--black);
+  opacity: 0.86;
+  margin-bottom: 10px;
+  padding-left: 0.3em;
+}
+
+.essay-end {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 40px 32px 120px;
+  box-sizing: content-box;
+  border-top: 1px solid var(--rule);
+}
+
+.essay-end a {
+  font-family: var(--body);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--black);
+  text-decoration: none;
+  border: 1px solid rgba(8,8,8,0.35);
+  padding: 12px 20px;
+  display: inline-block;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.essay-end a:hover { background: var(--black); color: #ffffff; border-color: var(--black); }
+
+/* ─── TABLET ─── */
+@media (max-width: 960px) {
+  header { padding: 0 32px; }
+  .page-band { padding: calc(var(--header-h) + 72px) 32px 56px; }
+  .essay-hero { padding: calc(var(--header-h) + 56px) 32px 64px; }
+  .entries { padding: 24px 32px 96px; }
+  .entry { grid-template-columns: 1fr; gap: 28px; padding: 48px 0; }
+  footer { padding: 24px 32px; flex-direction: column; gap: 12px; text-align: center; }
+}
+
+/* ─── MOBILE ─── */
+@media (max-width: 600px) {
+  :root { --header-h: 64px; }
+  html, body { overflow-x: hidden; max-width: 100%; }
+
+  header { padding: 0 20px; }
+  .logo-img { height: 40px; }
+  .hamburger { display: flex; }
+  .header-right { display: none; }
+  .mobile-menu { display: flex; }
+
+  .page-band { padding: calc(var(--header-h) + 56px) 20px 44px; }
+  .page-title { font-size: clamp(30px, 8vw, 40px); line-height: 1.18; }
+  .page-meta { margin-top: 24px; font-size: 10px; letter-spacing: 0.18em; }
+  .page-sub { margin-top: 22px; font-size: 15px; }
+
+  .essay-hero { padding: calc(var(--header-h) + 48px) 20px 52px; }
+  .essay-body { padding: 48px 20px 88px; }
+  .essay-body p, .essay-body li { font-size: 17.5px; line-height: 1.8; }
+  .essay-body h2 { margin-top: 48px; padding-top: 32px; }
+  .essay-end { padding: 32px 20px 88px; }
+
+  .entries { padding: 16px 20px 80px; }
+  .entry { padding: 40px 0; gap: 22px; }
+
+  footer { padding: 20px; gap: 12px; }
+  .footer-disclaimer { font-size: 10px; }
+}
+</style>
+<script>
+/* Clean URLs. The live site shows addresses without ".html" (GitHub Pages serves /team from team.html).
+   In a local preview opened from disk, clean links are pointed back at the .html files so navigation still works. */
+(function () {
+  var local = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  if (!local) {
+    if (/\.html$/.test(location.pathname)) {
+      var clean = location.pathname.replace(/index\.html$/, '').replace(/\.html$/, '');
+      history.replaceState(null, '', clean + location.search + location.hash);
+    }
+    return;
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (/^(https?:|mailto:|tel:|#)/i.test(h)) return;
+      var m = h.match(/^\/?([a-z0-9-]*)(#.*)?$/i);
+      if (m) a.setAttribute('href', (m[1] || 'index') + '.html' + (m[2] || ''));
+    });
+  });
+})();
+</script>
+</head>
+<body>
+
+<header>
+  <a href="/" style="display:flex;align-items:center;">
+    <img class="logo-img" src="morriganlogo.png" alt="Bayfall Morrigan">
+  </a>
+  <nav class="header-right">
+    <a href="/method">Method</a>
+    <a href="/model-integrity">Model Integrity</a>
+    <a href="/systems">Systems</a>
+    <a href="team">Team</a>
+    <a href="writing">Writing</a>
+    <a href="/contact">Contact</a>
+  </nav>
+  <button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<nav class="mobile-menu" id="mobile-menu">
+  <a href="/method" onclick="closeMenu()">Method</a>
+  <a href="/model-integrity" onclick="closeMenu()">Model Integrity</a>
+  <a href="/systems" onclick="closeMenu()">Systems</a>
+  <a href="team" onclick="closeMenu()">Team</a>
+  <a href="writing" onclick="closeMenu()">Writing</a>
+  <a href="/contact" onclick="closeMenu()">Contact</a>
+</nav>
+
+<main>
+<article>
+  <section class="essay-hero">
+    <div class="essay-hero-bg" style="background-image: url('article4.jpg');"></div>
+    <div class="page-band-inner">
+      <a class="page-label" href="writing">Writing</a>
+      <h1 class="page-title">What Should We Admire in Quantitative Finance?</h1>
+      <p class="page-meta">Aidan Ronan &nbsp;|&nbsp; <time datetime="2026-07-07">July 7, 2026</time></p>
+    </div>
+  </section>
+
+  <div class="essay-body">
+<p>Put two models in front of a room of investors. One you can explain in a paragraph. The other takes twenty minutes to walk through and somehow never quite finishes. Ask the room which one survives a year nobody saw coming.</p>
+<p>Most of them pick the one that took twenty minutes. They pick it before they have seen a single out-of-sample number. The preference is already there. Whatever evidence shows up later gets arranged around a choice that was already made.</p>
+<p>That reflex is worth questioning. It might be wrong, and a wrong reflex is expensive.</p>
+<p>For most of human history, you could not look inside another person’s skull and check their competence. You read it off their outputs. The better tool, the more detailed plan, the harder problem solved in front of you. Complexity was a proxy for skill, and for a very long time it was a good one. A more sophisticated trap meant a better trapper. The two traveled together for so long that we stopped treating complexity as evidence and started treating it as competence itself. None of this is a conscious judgment anymore. It is something we inherited.</p>
+<p>The problem with this is that proxies drift. The trap kept getting fancier, and somewhere along the way a fancy trap stopped meaning a good trapper, and the respect kept getting paid anyway. Quantitative finance is where you can watch this drift live, because nobody here can see skill directly. The whole field can only infer it. There are structures in place to try and fix that. Track records, attribution, out-of-sample tests, an entire apparatus exists to pull skill apart from luck. It helps, but it never finishes the job. A record long enough to make you suspect skill is still not long enough to make you certain. So we lean on proxies to cover the gap. Complexity is the loudest one. A model that takes a long time to explain seems more advanced, and it feels that way before anyone has checked whether it works.</p>
+<p>This is not an argument for simplicity. Make a model too simple and you are not disciplined, you are wrong. Neither simplicity nor complexity earns anything on their own. What you want is the least complexity the problem forces on you. Less than that and you missed something real. More than that and you are paying to look smart.</p>
+<p>The complexity the problem never asked for shows up first, and for boring reasons. The data didn&#x27;t punish it. More knobs fit the history a little better. It made you look rigorous. A complicated story holds up in a meeting where a plain one gets torn apart. The other kind, the complexity a problem actually demands, you never have to apologize for. You paid it because the problem charged it. One is worth respecting. It is not the one that cost you the most to explain.</p>
+<p>So if the thing to admire is not complexity, what is? It has almost nothing to do with the model. It has to do with what its author was willing to put on the record before anything went wrong. Three questions get at it.</p>
+<p>First. What would have to be true for this to be wrong? Answer that before the drawdown and you have a forecast. A real exposure, stated out loud, that the market can later prove false. Answer it after the loss, once a clean story has had time to grow over the numbers, and you have an excuse wearing a forecast&#x27;s clothes. Say them both out loud and you can barely tell them apart. They are opposites. Anyone who has run a book has given both answers about the same position, and knows exactly how different they feel from the inside. This is not a rule against changing your mind. Research is iterative. The theses that never get revised are usually the ones nobody ever pushed on. The line is tighter than that. Change your mind as often as the evidence makes you. Just do it before the outcome, not after. A revision you&#x27;d have made anyway is method. The same revision, reverse-engineered from a result you already saw, is the excuse. From the inside it almost never feels like one.</p>
+<p>Second. Where does the model stop talking? A good one tells you what it does not claim clearly enough that someone outside the work could repeat the boundary and get it right. A complicated model that cannot find its own edge is not more sophisticated than a plain one that can. It is just less examined. Parameter count has nothing to do with it. Knowing where your claim ends is work, and it is exactly the kind of work intricacy hides instead of shows.</p>
+<p>Third. Does it survive being checked, or only being described? This is the one you cannot fake. Some models hold up only as long as you keep talking. Every objection gets met with more explanation, more nuance, more surface area to get lost in. Others hold up when you stop talking and go put them against the exact piece of market behavior they claim to explain. The second kind is expensive to fake, because the only fake that would pass is one where you actually understand the mechanism, and at that point it is not a fake. A model that gets stronger the harder you check it beats one that just gets harder to argue with.</p>
+<p>None of the three questions count parameters. A simple model can fail all of them. A complicated one can pass all of them. When the complicated one passes, it passes because the author kept it answerable the whole way down. The extra parameters did not earn that. They were the entry fee for a mechanism that needed that many. Nothing more.</p>
+<p>It comes down to one correction. The respect we hand to complexity is a tax left over from a rule that stopped working a long time ago, back around the trap and the trapper. Treat complexity as a cost instead of a credential and the rest falls into place. The hardest model to follow stops being the impressive one. What impresses you instead is someone who told you, in advance, how they would know they were wrong, and then handed you the thing you needed to check.</p>
+<p>The parameter count was never what you were supposed to read. You were supposed to read whether the author could tell you, before the fact, what would break them. Everything we admire in its place is an old instinct still on the clock, doing a job it stopped being good at, from back when there was no better way to tell who actually knew something.</p>
+  </div>
+</article>
+
+<div class="essay-end">
+  <a href="writing">All writing</a>
+</div>
+</main>
+
+<footer>
+  <a href="/" class="footer-name">Bayfall Morrigan</a>
+  <p class="footer-disclaimer">This website is for informational purposes only. It does not constitute an offer, solicitation, or recommendation of any security or investment, and nothing on it should be construed as such.</p>
+  <p class="footer-copy">&copy; 2026 Bayfall Morrigan</p>
+</footer>
+
+<script>
+function toggleMenu() {
+  const btn = document.getElementById('hamburger');
+  const menu = document.getElementById('mobile-menu');
+  btn.classList.toggle('open');
+  menu.classList.toggle('open');
+}
+function closeMenu() {
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('mobile-menu').classList.remove('open');
+}
+</script>
+
+</body>
+</html>
