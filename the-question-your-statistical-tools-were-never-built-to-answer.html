@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Question Your Statistical Tools Were Never Built to Answer | Bayfall Morrigan</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta name="description" content="Most statistical tools can tell you a result came out unclear. None of them check, as part of the answer they give you, whether your data could have answered in the first place. That gap matters most when you&#x27;re testing a committed relationship across a handful of environments, with persistence inside each and shared error between them. I went through the shelf, from the Chow test to Kalman filters, to see where each one falls short of that question.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="author" content="Aidan Ronan">
+<link rel="canonical" href="https://bayfallmorrigan.com/the-question-your-statistical-tools-were-never-built-to-answer">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://bayfallmorrigan.com/the-question-your-statistical-tools-were-never-built-to-answer">
+<meta property="og:title" content="The Question Your Statistical Tools Were Never Built to Answer | Bayfall Morrigan">
+<meta property="og:description" content="Most statistical tools can tell you a result came out unclear. None of them check, as part of the answer they give you, whether your data could have answered in the first place. That gap matters most when you&#x27;re testing a committed relationship across a handful of environments, with persistence inside each and shared error between them. I went through the shelf, from the Chow test to Kalman filters, to see where each one falls short of that question.">
+<meta property="og:site_name" content="Bayfall Morrigan">
+<meta property="og:image" content="https://bayfallmorrigan.com/article5.jpg">
+<meta property="og:image:width" content="1296">
+<meta property="og:image:height" content="768">
+<meta property="og:image:alt" content="The Question Your Statistical Tools Were Never Built to Answer">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-09">
+<meta property="article:author" content="https://www.linkedin.com/in/aidan-ronan-97a610402/">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Question Your Statistical Tools Were Never Built to Answer | Bayfall Morrigan">
+<meta name="twitter:description" content="Most statistical tools can tell you a result came out unclear. None of them check, as part of the answer they give you, whether your data could have answered in the first place. That gap matters most when you&#x27;re testing a committed relationship across a handful of environments, with persistence inside each and shared error between them. I went through the shelf, from the Chow test to Kalman filters, to see where each one falls short of that question.">
+<meta name="twitter:image" content="https://bayfallmorrigan.com/article5.jpg">
+<meta name="twitter:image:alt" content="The Question Your Statistical Tools Were Never Built to Answer">
+
+<!-- Structured Data (JSON-LD) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://bayfallmorrigan.com/the-question-your-statistical-tools-were-never-built-to-answer#article",
+      "headline": "The Question Your Statistical Tools Were Never Built to Answer",
+      "description": "Most statistical tools can tell you a result came out unclear. None of them check, as part of the answer they give you, whether your data could have answered in the first place. That gap matters most when you&#x27;re testing a committed relationship across a handful of environments, with persistence inside each and shared error between them. I went through the shelf, from the Chow test to Kalman filters, to see where each one falls short of that question.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://bayfallmorrigan.com/article5.jpg",
+        "width": 1296,
+        "height": 768
+      },
+      "datePublished": "2026-12-09",
+      "inLanguage": "en-US",
+      "author": {
+        "@id": "https://bayfallmorrigan.com/#aidanronan"
+      },
+      "publisher": {
+        "@id": "https://bayfallmorrigan.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://bayfallmorrigan.com/the-question-your-statistical-tools-were-never-built-to-answer#webpage"
+      },
+      "isPartOf": {
+        "@id": "https://bayfallmorrigan.com/writing#webpage"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://bayfallmorrigan.com/the-question-your-statistical-tools-were-never-built-to-answer#webpage",
+      "url": "https://bayfallmorrigan.com/the-question-your-statistical-tools-were-never-built-to-answer",
+      "name": "The Question Your Statistical Tools Were Never Built to Answer | Bayfall Morrigan",
+      "description": "Most statistical tools can tell you a result came out unclear. None of them check, as part of the answer they give you, whether your data could have answered in the first place. That gap matters most when you&#x27;re testing a committed relationship across a handful of environments, with persistence inside each and shared error between them. I went through the shelf, from the Chow test to Kalman filters, to see where each one falls short of that question.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://bayfallmorrigan.com/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://bayfallmorrigan.com/the-question-your-statistical-tools-were-never-built-to-answer#breadcrumb"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://bayfallmorrigan.com/#aidanronan",
+      "name": "Aidan Ronan",
+      "jobTitle": "Founder and Chief Executive Officer",
+      "url": "https://bayfallmorrigan.com/team",
+      "sameAs": [
+        "https://www.linkedin.com/in/aidan-ronan-97a610402/"
+      ],
+      "worksFor": {
+        "@id": "https://bayfallmorrigan.com/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://bayfallmorrigan.com/#organization",
+      "name": "Bayfall Morrigan",
+      "url": "https://bayfallmorrigan.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://bayfallmorrigan.com/morriganlogo.png"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://bayfallmorrigan.com/#website",
+      "url": "https://bayfallmorrigan.com/",
+      "name": "Bayfall Morrigan",
+      "publisher": {
+        "@id": "https://bayfallmorrigan.com/#organization"
+      },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://bayfallmorrigan.com/the-question-your-statistical-tools-were-never-built-to-answer#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Bayfall Morrigan",
+          "item": "https://bayfallmorrigan.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Writing",
+          "item": "https://bayfallmorrigan.com/writing"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "The Question Your Statistical Tools Were Never Built to Answer",
+          "item": "https://bayfallmorrigan.com/the-question-your-statistical-tools-were-never-built-to-answer"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black:   #080808;
+  --white:   #f0ede8;
+  --off:     #ffffff;
+  --mid:     #7a7670;
+  --rule:    #ccc9c2;
+  --rule-dk: #1a1a1a;
+  --rule2:   #2a2824;
+  --display: 'Cormorant Garamond', Georgia, serif;
+  --body:    'EB Garamond', Georgia, serif;
+  --header-h: 72px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #ffffff;
+  color: var(--black);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ─── HEADER (matches homepage site header) ─── */
+header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: var(--black);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 64px;
+  height: var(--header-h);
+}
+
+.logo-img {
+  height: 56px;
+  width: auto;
+  display: block;
+  filter: invert(1) brightness(0.7);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.header-right a {
+  font-family: var(--body);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+  transition: color 0.25s, border-color 0.25s;
+}
+
+.header-right a:hover,
+.header-right a[aria-current="page"] {
+  color: rgba(255,255,255,0.85);
+  border-color: rgba(255,255,255,0.35);
+}
+
+/* Six nav items: tighten spacing on tablet widths so the nav fits beside the logo. */
+@media (min-width: 601px) and (max-width: 960px) {
+  .header-right { gap: 24px; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* FOOTER */
+footer {
+  background: var(--black);
+  border-top: 1px solid var(--rule-dk);
+  padding: 28px 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer-name {
+  font-family: var(--display);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: rgba(255,255,255,0.22);
+  text-decoration: none;
+}
+
+.footer-disclaimer {
+  font-family: var(--body);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: rgba(255,255,255,0.22);
+  max-width: 520px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.footer-copy {
+  font-family: var(--body);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: rgba(255,255,255,0.14);
+}
+
+/* HAMBURGER */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+  z-index: 200;
+}
+
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 1px;
+  background: rgba(255,255,255,0.6);
+  transition: transform 0.3s, opacity 0.3s;
+  transform-origin: center;
+}
+
+.hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 64px;
+  left: 0; right: 0;
+  background: var(--black);
+  border-bottom: 1px solid var(--rule-dk);
+  flex-direction: column;
+  padding: 24px 20px 32px;
+  gap: 0;
+  z-index: 99;
+  transform: translateY(-8px);
+  opacity: 0;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.mobile-menu.open {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-menu a {
+  font-family: var(--body);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+  text-decoration: none;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rule-dk);
+  transition: color 0.2s;
+}
+
+.mobile-menu a:last-child { border-bottom: none; }
+.mobile-menu a:hover { color: var(--white); }
+
+/* ─── PAGE BAND (dark title band under the header) ─── */
+.page-band {
+  background: var(--black);
+  color: var(--white);
+  padding: calc(var(--header-h) + 96px) 64px 72px;
+}
+
+.page-band-inner { max-width: 1000px; margin: 0 auto; }
+
+.page-label {
+  display: inline-block;
+  font-family: var(--body);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  text-decoration: none;
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.2s forwards;
+}
+
+a.page-label:hover { color: rgba(255,255,255,0.75); }
+
+.page-title {
+  font-family: var(--display);
+  font-size: clamp(34px, 4.2vw, 60px);
+  font-weight: 300;
+  line-height: 1.14;
+  letter-spacing: 0.01em;
+  color: var(--white);
+  max-width: 920px;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.45s forwards;
+}
+
+.page-sub {
+  margin-top: 28px;
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.95;
+  color: rgba(255,255,255,0.55);
+  max-width: 580px;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.7s forwards;
+}
+
+.page-subtitle {
+  margin-top: 18px;
+  font-family: var(--display);
+  font-size: clamp(19px, 1.7vw, 24px);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.35;
+  color: rgba(255,255,255,0.6);
+  max-width: 760px;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.6s forwards;
+}
+
+.page-meta {
+  margin-top: 32px;
+  font-family: var(--body);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  opacity: 0;
+  animation: fadeUp 1s ease 0.7s forwards;
+}
+
+/* ─── ESSAY HERO: cover photo behind the title, homepage hero overlay ─── */
+.essay-hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: calc(var(--header-h) + 64px) 64px 84px;
+  overflow: hidden;
+  background: var(--black);
+  color: var(--white);
+}
+
+.essay-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+
+.essay-hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(8,8,8,0.95) 0%,
+    rgba(8,8,8,0.60) 40%,
+    rgba(8,8,8,0.20) 100%
+  );
+}
+
+.essay-hero .page-band-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+/* ─── ESSAY ─── */
+
+.essay-body {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 72px 32px 120px;
+  box-sizing: content-box;
+}
+
+.essay-body p {
+  font-family: var(--body);
+  font-size: 19px;
+  line-height: 1.85;
+  color: var(--black);
+  opacity: 0.86;
+  margin-bottom: 26px;
+}
+
+.essay-body h2 {
+  font-family: var(--display);
+  font-size: clamp(28px, 2.6vw, 34px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: var(--black);
+  margin: 64px 0 24px;
+  padding-top: 40px;
+  border-top: 1px solid var(--rule);
+}
+
+.essay-body h3 {
+  font-family: var(--display);
+  font-size: clamp(23px, 2.1vw, 27px);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--black);
+  margin: 44px 0 18px;
+}
+
+.essay-body ol {
+  margin: 0 0 26px 1.4em;
+}
+
+.essay-body li {
+  font-family: var(--body);
+  font-size: 19px;
+  line-height: 1.85;
+  color: var(--black);
+  opacity: 0.86;
+  margin-bottom: 10px;
+  padding-left: 0.3em;
+}
+
+.essay-end {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 40px 32px 120px;
+  box-sizing: content-box;
+  border-top: 1px solid var(--rule);
+}
+
+.essay-end a {
+  font-family: var(--body);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--black);
+  text-decoration: none;
+  border: 1px solid rgba(8,8,8,0.35);
+  padding: 12px 20px;
+  display: inline-block;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.essay-end a:hover { background: var(--black); color: #ffffff; border-color: var(--black); }
+
+/* ─── TABLET ─── */
+@media (max-width: 960px) {
+  header { padding: 0 32px; }
+  .page-band { padding: calc(var(--header-h) + 72px) 32px 56px; }
+  .essay-hero { padding: calc(var(--header-h) + 56px) 32px 64px; }
+  .entries { padding: 24px 32px 96px; }
+  .entry { grid-template-columns: 1fr; gap: 28px; padding: 48px 0; }
+  footer { padding: 24px 32px; flex-direction: column; gap: 12px; text-align: center; }
+}
+
+/* ─── MOBILE ─── */
+@media (max-width: 600px) {
+  :root { --header-h: 64px; }
+  html, body { overflow-x: hidden; max-width: 100%; }
+
+  header { padding: 0 20px; }
+  .logo-img { height: 40px; }
+  .hamburger { display: flex; }
+  .header-right { display: none; }
+  .mobile-menu { display: flex; }
+
+  .page-band { padding: calc(var(--header-h) + 56px) 20px 44px; }
+  .page-title { font-size: clamp(30px, 8vw, 40px); line-height: 1.18; }
+  .page-subtitle { font-size: 18px; margin-top: 14px; }
+  .page-meta { margin-top: 24px; font-size: 10px; letter-spacing: 0.18em; }
+  .page-sub { margin-top: 22px; font-size: 15px; }
+
+  .essay-hero { padding: calc(var(--header-h) + 48px) 20px 52px; }
+  .essay-body { padding: 48px 20px 88px; }
+  .essay-body p, .essay-body li { font-size: 17.5px; line-height: 1.8; }
+  .essay-body h2 { margin-top: 48px; padding-top: 32px; }
+  .essay-end { padding: 32px 20px 88px; }
+
+  .entries { padding: 16px 20px 80px; }
+  .entry { padding: 40px 0; gap: 22px; }
+
+  footer { padding: 20px; gap: 12px; }
+  .footer-disclaimer { font-size: 10px; }
+}
+</style>
+<script>
+/* Clean URLs. The live site shows addresses without ".html" (GitHub Pages serves /team from team.html).
+   In a local preview opened from disk, clean links are pointed back at the .html files so navigation still works. */
+(function () {
+  var local = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  if (!local) {
+    if (/\.html$/.test(location.pathname)) {
+      var clean = location.pathname.replace(/index\.html$/, '').replace(/\.html$/, '');
+      history.replaceState(null, '', clean + location.search + location.hash);
+    }
+    return;
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (/^(https?:|mailto:|tel:|#)/i.test(h)) return;
+      var m = h.match(/^\/?([a-z0-9-]*)(#.*)?$/i);
+      if (m) a.setAttribute('href', (m[1] || 'index') + '.html' + (m[2] || ''));
+    });
+  });
+})();
+</script>
+</head>
+<body>
+
+<header>
+  <a href="/" style="display:flex;align-items:center;">
+    <img class="logo-img" src="morriganlogo.png" alt="Bayfall Morrigan">
+  </a>
+  <nav class="header-right">
+    <a href="/method">Method</a>
+    <a href="/model-integrity">Model Integrity</a>
+    <a href="/systems">Systems</a>
+    <a href="team">Team</a>
+    <a href="writing">Writing</a>
+    <a href="/contact">Contact</a>
+  </nav>
+  <button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<nav class="mobile-menu" id="mobile-menu">
+  <a href="/method" onclick="closeMenu()">Method</a>
+  <a href="/model-integrity" onclick="closeMenu()">Model Integrity</a>
+  <a href="/systems" onclick="closeMenu()">Systems</a>
+  <a href="team" onclick="closeMenu()">Team</a>
+  <a href="writing" onclick="closeMenu()">Writing</a>
+  <a href="/contact" onclick="closeMenu()">Contact</a>
+</nav>
+
+<main>
+<article>
+  <section class="essay-hero">
+    <div class="essay-hero-bg" style="background-image: url('article5.jpg');"></div>
+    <div class="page-band-inner">
+      <a class="page-label" href="writing">Writing</a>
+      <h1 class="page-title">The Question Your Statistical Tools Were Never Built to Answer</h1>
+      <p class="page-subtitle">Small Samples, Dependent Environments, and the Limits of the Shelf</p>
+      <p class="page-meta">Aidan Ronan &nbsp;|&nbsp; <time datetime="2026-12-09">December 9, 2026</time></p>
+    </div>
+  </section>
+
+  <div class="essay-body">
+<p>Return stability is an insufficient criterion for establishing a mechanism.</p>
+<p>Take a model that was tested over two separate 5-year periods. The first averages 17% a year. The second, 18%. You compare the two periods honestly. Sharpe, drawdowns, return distributions, factor exposures, and on every outcome you checked, nothing changed. That&#x27;s evidence for the outcomes being stable, but whether the same mechanism produced them is an entirely separate question, and the outcomes alone will not answer it.</p>
+<p>Let&#x27;s say that at some point in the second period, the relationship the model was built on quietly fell apart and something else began driving the returns. If the thing that took over was one of the factors in your attribution, you would see its share of the returns rise. That case is simple enough. The harder case is when the thing that took over was not one of your factors. The attribution has no place for it, and it gets credited somewhere else. Depending on how it moves with the factors you did include, it can be pulled into those factors and credited to the wrong source. It can also end up in alpha, which is exactly where your mechanism is meant to show up. Or it can be split between alpha and those factors. When it ends up in alpha, every outcome you checked still looks fine. It looks like your mechanism is still doing the work.</p>
+<p>I&#x27;ve made the case before that if you want evidence of a mechanism, returns are the wrong place to look, and their historical narrative isn&#x27;t something to trust with your decisions. Today, we pick up where that left off. Say you&#x27;ve accepted the premise, you&#x27;ve set returns aside, and you are now testing the relationship itself. What do you do when your relationship is constrained by a small sample? Not all mechanisms are confined to small samples, but some are, and some of those are extremely valuable, provided we can establish that they&#x27;re actually there. Doing so with limited data, however, is notoriously difficult.</p>
+<p>We are going to zoom in on what happens to the statistical tools that you would use to test a mechanism once the sample gets small, as well as detailing why, as far as I can tell, none of them finish the job.</p>
+<p>The question itself is quite simple. Does the relationship you committed to stay approximately invariant at the value you committed to in every environment you can test? When you have years of clean data across plenty of environments, that question is far easier to answer. This article is about when you don&#x27;t.</p>
+<h2>The Conditions Every Tool Faces</h2>
+<p>Having only a handful of environments makes the question hard enough on its own. Market data inherently makes that handful worth even less, for two reasons. Persistence in the driver and the residual thins out information inside each environment, and the estimation error shared between environments thins out the evidence across them. The second reason is the one that gets underestimated. Shared error can come from a proxy whose error moves together across environments. It can come from the environments themselves, when they sit in the same kind of volatility or close enough together in time to carry the same shocks. It can also come from a driver the relationship never actually modeled, one that touches all of them at once. Seven environments with enough of it can really only carry the evidence of two or three.</p>
+<p>A handful of environments, persistence inside each, and shared error between them serve as the yardstick for judging every tool that follows.</p>
+<h2>The Shelf</h2>
+<p>Richard McElreath&#x27;s Statistical Rethinking is one of the best textbooks I&#x27;ve ever read, and an idea that gets presented early in the book has stuck with me ever since. We are handed a zoo of statistical procedures, then told to go pick the right one for our problem. Each one is a &quot;golem&quot; that was built for a specific job, they do that job well, but none of them know when they&#x27;re being handed the wrong job.</p>
+<p>So let&#x27;s go to the shelf. These are the tools that you would actually reach for to test a relationship across environments. What we care about is what happens when you ask them our question from above.</p>
+<p>Now, there&#x27;s one thing to pay attention to as we go through them. Most of these tools can tell you when a result came out unclear. You&#x27;ll see it in a wide interval or a wide posterior, and some will even give you an explicit &quot;undecided&quot; verdict. What none of them does, as part of the answer it gives you, is check whether the data in front of it could have answered the question before the estimate is read. Their unclear result conflates whether the data was capable of answering and where this particular estimate happened to land. On top of that, the precision they report is only as honest as the standard errors, or the likelihood, behind it. With persistence in the data, the reported precision comes out too high unless you correct for it or model it, and the standard ways of doing either are least reliable on samples this short.</p>
+<h3>The Chow Test</h3>
+<p>The Chow test faces the wrong way for our question. Its null is that a regression&#x27;s coefficients are the same on both sides of a break point that gets named in advance, so the only thing it can ever hand you is evidence that something changed. Not rejecting is the outcome you were hoping for, and on a handful of environments, it&#x27;s also what you get when the test is underpowered.</p>
+<p>It fails in the other direction as well. There&#x27;s no tolerance anywhere in it, and given enough data, a change too small to matter gets flagged the same as one that does. Which answer you get depends on the sample just as much as it does on the relationship.</p>
+<h3>Equivalence Testing</h3>
+<p>Equivalence testing turns the burden around. The difference has to be shown inside a margin, and silence doesn&#x27;t count as a pass, which is the direction our question actually needs. It took its standard form in pharmaceutical bioequivalence trials, where the subjects are independent and a regulator hands you the margin. In markets, nobody is handing you one, and nothing in the test makes you set one before you look.</p>
+<p>On a small sample against a tight margin, it often comes back &quot;not shown equivalent.&quot; That verdict covers two situations. Either the relationship moved, or the data was too thin to say. Reading the interval against the margin separates them in the clear cases. That&#x27;s a rule you have to bring yourself, and the verdict doesn&#x27;t apply it for you.</p>
+<p>Because persistence shrinks the error estimates, a false &quot;equivalent&quot; becomes easier to reach. That is the one mistake this test exists to prevent.</p>
+<p>In its usual two-group form, two environments can agree with each other while both have drifted from what you committed to. When they share error, they get pushed the same way at once, so two of them landing inside your tolerance is worth less than two independent environments would be.</p>
+<h3>Mixed Models</h3>
+<p>The usual equivalence setup takes environments two at a time. A mixed model takes all of them at once, and with five of them, the first thing to go is the spread between their slopes. Estimated from five groups, it often comes back at zero with a singular-fit warning, meaning the data couldn&#x27;t push the estimated spread off zero. Every environment&#x27;s slope then collapses onto the average, and on exactly the data you have, the model can no longer tell the environments apart.</p>
+<p>Its standard specification also treats environments as independent, and a handful of environments leaves very little to estimate a covariance structure from. Shared error then means the average carries less evidence than the count of environments suggests, so the model reports more certainty than it has.</p>
+<p>Pair it with an equivalence test on the average, and you&#x27;re testing the average. One environment can break hard while the others hold, and the average still sits comfortably inside your tolerance. That&#x27;s the problem this article opened with, one level down. Before, the returns hid the break. Now the average does.</p>
+<h3>Hierarchical Bayes</h3>
+<p>Hierarchical Bayes is McElreath&#x27;s own answer to that collapse. A sensible prior on the spread keeps it off zero. With five environments, though, the prior is doing much of the work.</p>
+<p>Partial pooling itself is the wrong instinct for this question. The environment where the relationship broke is the one least like the others, so under the usual normal distribution across environments, with similar precision in each, it gets pulled back the furthest. It also drags the shared mean toward itself, which spreads the break across the environments that held.</p>
+<p>A heavier-tailed distribution would pull it in less, but that&#x27;s a choice you&#x27;d have to make for this question, and the model doesn&#x27;t make it for you. Under the usual setup, it treats an odd environment as probably noise, when an odd environment is exactly what you&#x27;re asking about.</p>
+<p>It makes the same independence assumption the mixed model does, with the same handful of environments to estimate any correlation from, so the shared mean comes out more certain than it should.</p>
+<p>What you&#x27;re left holding is a posterior, and a posterior doesn&#x27;t decide. The rule for what counts as the relationship holding has to come from outside the model, and nothing in the model asks you to write it down before looking.</p>
+<h3>The Region of Practical Equivalence</h3>
+<p>John Kruschke&#x27;s region of practical equivalence (ROPE) is the Bayesian way to write that rule down. In our terms, the region is just the tolerance around the value you committed to, and a 95% highest density interval that lands across its boundary comes back &quot;undecided.&quot; That&#x27;s the explicit &quot;undecided&quot; from earlier.</p>
+<p>What that verdict tells you depends on how wide the interval is, and also on where it happened to fall. Two environments with the same precision can come back with different verdicts because one estimate landed nearer the boundary.</p>
+<p>Kruschke pairs the rule with a precision goal, a target width for the interval. His broader framework simulates, before anything is collected, how likely you are to reach it. That simulation runs on a data-generating process you specify up front, and it sits outside the decision rule. The rule that hands you accept, reject or undecided never asks whether this data could have answered before the posterior is read.</p>
+<p>Run it on each environment inside a hierarchical model, and you&#x27;re reading shrunken posteriors. The environment where the relationship broke gets pulled toward the others, sometimes far enough to land inside the tolerance. ROPE inherits the pooling problem and puts a clean-looking &quot;accept&quot; on top of it.</p>
+<p>Requiring every environment to land inside its tolerance at once is also a rule you bring yourself. It&#x27;s exactly the rule the next tool is built around.</p>
+<h3>The Intersection-Union Test</h3>
+<p>The intersection-union test is the closest thing on the shelf to our question. It runs a one-sample equivalence test in every environment against the value you committed to, and the claim passes only if every environment passes. Berger formalized it in 1982. It holds its level under any dependence between environments, with no adjustment for how many there are.</p>
+<p>That guarantee only covers false passes. On a handful of noisy environments, one thin environment is enough to sink a relationship that held, and the test fails it the same way it fails a real break. It has two outcomes, and a failure carries both stories.</p>
+<p>The guarantee also covers dependence between environments and says nothing about dependence inside them. Every per-environment test leans on standard errors that persistence pushes too small unless you correct for it.</p>
+<p>You can patch the gaps with a power analysis up front, corrected standard errors, and a rule for reading each interval against its margin. The power analysis still has to assume how the data is generated. That assumption can come from history, a pilot, or a simulation, and on short, persistent environments, how that persistence gets modeled carries much of the weight. None of it is part of what the test returns. Once it&#x27;s all in place, you&#x27;re still running the intersection-union test, with the rest built around it by hand.</p>
+<h3>Invariant Causal Prediction</h3>
+<p>Invariant causal prediction shares more vocabulary with our question than anything else on the shelf. Peters, Bühlmann and Meinshausen introduced it in 2016 to hunt across sets of predictors for the ones whose relationship to the target stays the same in every environment. You can point its test at the one set you&#x27;ve committed to, but what it tests there is whether some coefficient and the noise around it stay the same everywhere. That coefficient is estimated from the data. The test never asks whether it sits at the value you committed to.</p>
+<p>Hand that hunt a wide variable space and only a few environments, and it can easily come back empty. It reports only what every accepted set has in common, and with this little data, too many sets get accepted to have anything in common. Its protection against false discoveries also depends on its tests holding their level, and unmodeled persistence pushes them off it. That&#x27;s when it starts handing you coincidences.</p>
+<p>Pfister, Bühlmann and Peters extended it to sequential data in 2019. That version doesn&#x27;t need environments handed to it. It looks for the relationship changing across time itself, either between blocks of time or as a gradual drift. It lets the driver be as persistent as it wants, but under its null the residual has to be independent Gaussian noise from one day to the next. You can add lags to absorb some of the residual&#x27;s persistence. Whatever&#x27;s left over looks to it like the relationship moving.</p>
+<p>In both versions, the null is exact invariance, with no tolerance anywhere in it. As with Chow, whether a small drift gets rejected depends on how much data you have as much as on the drift.</p>
+<h3>Kalman Filters</h3>
+<p>Now, when you follow the relationship through time instead of across environments, the tool you would reach for is a Kalman filter. It treats the coefficient as a hidden state that&#x27;s allowed to move, and it hands you its best estimate of where the coefficient sits today. Nothing in it asks whether the relationship stayed at the value you committed to, and there&#x27;s no tolerance to check against.</p>
+<p>How much the coefficient is allowed to move has to be estimated from the same data. When the true movement is modest, which is the range our question lives in, that estimate will often come back at zero on a short sample. It&#x27;s the mixed model&#x27;s singular fit again, over time instead of across environments. The data couldn&#x27;t push the movement off zero, so the filter treats the relationship as one that never moved.</p>
+<p>A prior on the movement keeps it off zero, the same way it did for hierarchical Bayes, and on a short sample the prior does just as much of the work. Set the movement by hand instead, and how much the relationship moved becomes largely your choice.</p>
+<h2>The Question Still Standing</h2>
+<p>That&#x27;s the shelf, at least the part of it you&#x27;d reach for to check a relationship. The tool that comes closest to answering our question checks a committed relationship against its tolerance in every environment, but its guarantee rests on per-environment tests that persistence undermines unless corrected. Before the estimate is read, none of these tools check, as part of the answer they give you, whether the data in front of them could ever have told a relationship that held from one that broke.</p>
+<p>I&#x27;ve looked hard for something that puts all of this together. As far as I can tell, nobody has assembled it. The pieces are scattered across the zoo, and every one of them leans on an assumption. A handful of dependent environments either breaks it or gives you no way to verify it.</p>
+<p>So if the relationship you need to test only comes with a handful of environments, the honest position right now is that the shelf alone can't answer it for you.</p>
+  </div>
+</article>
+
+<div class="essay-end">
+  <a href="writing">All writing</a>
+</div>
+</main>
+
+<footer>
+  <a href="/" class="footer-name">Bayfall Morrigan</a>
+  <p class="footer-disclaimer">This website is for informational purposes only. It does not constitute an offer, solicitation, or recommendation of any security or investment, and nothing on it should be construed as such.</p>
+  <p class="footer-copy">&copy; 2026 Bayfall Morrigan</p>
+</footer>
+
+<script>
+function toggleMenu() {
+  const btn = document.getElementById('hamburger');
+  const menu = document.getElementById('mobile-menu');
+  btn.classList.toggle('open');
+  menu.classList.toggle('open');
+}
+function closeMenu() {
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('mobile-menu').classList.remove('open');
+}
+</script>
+
+</body>
+</html>
