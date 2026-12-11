@@ -319,49 +319,131 @@ header {
   animation: fadeUp 1s ease 0.7s forwards;
 }
 
-/* ─── TEAM MEMBERS - full-width split bands.
-   Aidan: photo left, text right, upper band.
-   Aaron: text left, photo right, lower band.
-   Both photos share one fixed 4:5 frame; text is centred against the photo. ─── */
+/* ─── TEAM MEMBERS
+   One grid per band, twelve columns.
+   Row 1: the head (label, name, LinkedIn) runs the full width and closes with a hairline rule.
+   Row 2: the portrait and the bio start on the same line under that rule.
+   The portrait takes five columns, set in a hairline frame, fixed in place.
+   The bio takes six columns and opens with a larger lead paragraph.
+   Aidan: portrait left, bio right. Aaron: bio left, portrait right. ─── */
 .member {
-  display: grid;
-  align-items: stretch;
+  padding: 144px 64px 152px;
   scroll-margin-top: var(--header-h);
 }
 
-.member--aidan {
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  grid-template-areas: "photo text";
-  background: #ffffff;
-}
+.member--aidan { background: #ffffff; }
 
 .member--aaron {
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  grid-template-areas: "text photo";
   background: var(--black);
   color: var(--white);
 }
 
-.member-media { grid-area: photo; position: relative; }
-.member-text  { grid-area: text; }
-
-/* Both bands share one grid with equal row heights, so both photos always have the same shape.
-   Each photo is at least 4:5 and fills its band from top to bottom. */
-.team-members {
+.member-inner {
+  max-width: 1200px;
+  margin: 0 auto;
   display: grid;
-  grid-auto-rows: 1fr;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 32px;
+  align-items: start;
 }
 
-/* Sets a 4:5 minimum height from the column width, without affecting the width. */
-.member-media::before {
-  content: '';
-  display: block;
-  padding-top: 125%;
+/* Head: full width, closed by a rule that every element below aligns to. */
+.member-head {
+  grid-column: 1 / -1;
+  padding-bottom: 36px;
+  margin-bottom: 64px;
+  border-bottom: 1px solid rgba(8,8,8,0.14);
 }
 
+.member--aaron .member-head { border-bottom-color: rgba(255,255,255,0.14); }
+
+.member-label {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  white-space: nowrap;
+  font-family: var(--body);
+  font-size: 11px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(8,8,8,0.45);
+  margin-bottom: 20px;
+}
+
+.member-num {
+  font-size: 12px;
+  letter-spacing: 0.28em;
+  color: rgba(8,8,8,0.32);
+}
+
+.member--aaron .member-label { color: rgba(255,255,255,0.45); }
+.member--aaron .member-num { color: rgba(255,255,255,0.3); }
+
+.member-name-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px 28px;
+  flex-wrap: wrap;
+}
+
+.member-name {
+  font-family: var(--display);
+  font-size: clamp(48px, 5.4vw, 80px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: 0.005em;
+  color: var(--black);
+}
+
+.member--aaron .member-name { color: var(--white); }
+
+.member-linkedin {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--body);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(8,8,8,0.6);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.25s;
+}
+
+.member-linkedin svg { width: 12px; height: 12px; display: block; }
+
+.member-linkedin-arrow {
+  font-size: 13px;
+  letter-spacing: 0;
+  transition: transform 0.25s;
+}
+
+.member-linkedin:hover { color: var(--black); }
+.member-linkedin:hover .member-linkedin-arrow { transform: translateX(4px); }
+
+/* Portrait: five columns, flush to the outer edge of the rule. Fixed in place.
+   The frame is a hairline case with the photograph inset inside it. */
 .member-photo {
-  position: absolute;
-  inset: 0;
+  grid-column: 1 / span 5;
+  grid-row: 2;
+  width: 100%;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid rgba(8,8,8,0.14);
+}
+
+.member--aaron .member-photo {
+  grid-column: 8 / -1;
+  justify-self: end;
+  border-color: rgba(255,255,255,0.14);
+}
+
+.member-photo-img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
   background: #e9e7e3;
   display: flex;
@@ -369,10 +451,12 @@ header {
   justify-content: center;
 }
 
-.member--aaron .member-photo { background: #141414; }
+.member--aaron .member-photo-img { background: #141414; }
 
 /* Both portraits: same crop, same black-and-white treatment. */
-.member-photo img {
+.member-photo-img img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -391,102 +475,38 @@ header {
 
 .member--aaron .member-photo-placeholder { color: rgba(255,255,255,0.22); }
 
-.member-text {
-  padding: 104px 64px 104px 96px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+/* Bio: six columns, starting on the same line as the portrait. */
+.member-bio {
+  grid-column: 7 / -1;
+  grid-row: 2;
 }
 
-.member--aaron .member-text { padding: 104px 96px 104px 64px; }
-
-.member-head {
-  max-width: 640px;
-  padding-bottom: 44px;
-  margin-bottom: 48px;
-  border-bottom: 1px solid var(--rule);
-}
-
-.member--aaron .member-head { border-bottom-color: var(--rule2); }
-
-.member-label {
-  display: flex;
-  align-items: baseline;
-  gap: 28px;
-  font-family: var(--body);
-  font-size: 11px;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: rgba(8,8,8,0.45);
-  margin-bottom: 28px;
-}
-
-.member-num {
-  font-size: 12px;
-  letter-spacing: 0.28em;
-  color: rgba(8,8,8,0.32);
-}
-
-.member--aaron .member-label { color: rgba(255,255,255,0.45); }
-.member--aaron .member-num { color: rgba(255,255,255,0.3); }
-
-.member-name-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 20px 32px;
-}
-
-.member-name {
-  font-family: var(--display);
-  font-size: clamp(42px, 4.6vw, 68px);
-  font-weight: 300;
-  line-height: 1.05;
-  letter-spacing: 0.01em;
-  color: var(--black);
-}
-
-.member--aaron .member-name { color: var(--white); }
-
-.member-linkedin {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--body);
-  font-size: 10px;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--black);
-  border: 1px solid rgba(8,8,8,0.35);
-  padding: 12px 20px;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background 0.25s, color 0.25s, border-color 0.25s;
-}
-
-.member-linkedin svg { width: 12px; height: 12px; display: block; }
-
-.member-linkedin:hover {
-  background: var(--black);
-  color: #ffffff;
-  border-color: var(--black);
-}
-
-.member-bio { max-width: 620px; }
+.member--aaron .member-bio { grid-column: 1 / span 6; }
 
 .member-bio p {
   font-family: var(--body);
-  font-size: 17px;
-  line-height: 2;
+  font-size: 19px;
+  line-height: 1.9;
   color: var(--black);
   opacity: 0.8;
   margin-bottom: 26px;
 }
 
+/* Lead paragraph: display face, larger, full strength. Pulled up so its first line sits on the portrait's top edge. */
+.member-bio p:first-child {
+  font-family: var(--display);
+  font-size: clamp(24px, 2.1vw, 29px);
+  font-weight: 400;
+  line-height: 1.45;
+  opacity: 1;
+  margin-top: -0.32em;
+  margin-bottom: 40px;
+}
+
 .member-bio p:last-child { margin-bottom: 0; }
 
 .member--aaron .member-bio p { color: var(--white); opacity: 0.62; }
+.member--aaron .member-bio p:first-child { opacity: 0.92; }
 
 /* FOOTER */
 footer {
@@ -594,8 +614,9 @@ footer {
 
 /* ─── NARROW DESKTOP ─── */
 @media (max-width: 1180px) {
-  .member-text { padding: 104px 48px 120px 64px; }
-  .member--aaron .member-text { padding: 104px 64px 120px 48px; }
+  .member { padding: 120px 48px 128px; }
+  .member-inner { column-gap: 24px; }
+  .member-bio p { font-size: 18px; }
 }
 
 /* ─── TABLET - bands stack: photo, then text. Aidan first, then Aaron. ─── */
@@ -606,18 +627,23 @@ footer {
   /* Keep the subject on the right side of this photo in frame on tablet and phone. */
   .team-hero-bg { background-position: 88% 50%; }
 
-  .member--aidan,
-  .member--aaron {
-    grid-template-columns: 1fr;
-    grid-template-areas: "photo" "text";
+  .member { padding: 88px 32px 96px; }
+  .member-inner {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 600px;
   }
-  .team-members { grid-auto-rows: auto; }
-  .member-media::before { display: none; }
-  .member-photo { position: relative; inset: auto; aspect-ratio: 4 / 3; }
-  .member-photo img { object-position: center 12%; }
-  .member-text,
-  .member--aaron .member-text { padding: 72px 32px 88px; }
-  .member-head { max-width: none; }
+  .member-head { margin-bottom: 48px; padding-bottom: 28px; }
+  .member-photo,
+  .member--aaron .member-photo {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+    width: min(100%, 480px);
+    margin-bottom: 48px;
+  }
+  .member-bio,
+  .member--aaron .member-bio { grid-column: 1; grid-row: 3; }
+  .member-bio p { font-size: 17px; }
 
   footer { padding: 24px 32px; flex-direction: column; gap: 12px; text-align: center; }
 }
@@ -637,14 +663,12 @@ footer {
   .team-hero-headline { font-size: clamp(28px, 7.6vw, 40px); line-height: 1.2; margin-bottom: 24px; }
   .team-hero-sub { font-size: 15px; }
 
-  .member-photo { aspect-ratio: 4 / 5; max-height: 78vh; }
-  .member-text,
-  .member--aaron .member-text { padding: 52px 20px 72px; }
-  .member-head { padding-bottom: 32px; margin-bottom: 36px; }
-  .member-label { gap: 18px; font-size: 10px; letter-spacing: 0.2em; margin-bottom: 20px; }
-  .member-num { font-size: 11px; }
-  .member-name { font-size: clamp(36px, 11vw, 48px); }
-  .member-linkedin { font-size: 9px; padding: 11px 18px; }
+  .member { padding: 64px 20px 72px; }
+  .member-head { margin-bottom: 40px; padding-bottom: 24px; }
+  .member-photo,
+  .member--aaron .member-photo { width: 100%; margin-bottom: 40px; }
+  .member-label { gap: 16px; font-size: 10px; letter-spacing: 0.2em; }
+  .member-name { font-size: clamp(40px, 11vw, 52px); }
   .member-bio p { font-size: 16px; }
 
   footer { padding: 20px; gap: 12px; }
@@ -716,25 +740,20 @@ footer {
 
 <div class="team-members">
 
-<!-- AIDAN RONAN - upper band, photo left -->
+<!-- AIDAN RONAN - head full width; portrait left, bio right -->
 <section class="member member--aidan" id="aidan-ronan">
-  <div class="member-media">
-    <div class="member-photo">
-      <img src="aidan-ronan.jpg" alt="Aidan Ronan, Founder and Chief Executive Officer of Bayfall Morrigan" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-      <span class="member-photo-placeholder" style="display:none;">Photo</span>
-    </div>
-  </div>
-  <div class="member-text">
+  <div class="member-inner">
     <div class="member-head">
       <p class="member-label"><span class="member-num">01</span><span>Founder &nbsp;|&nbsp; Chief Executive Officer</span></p>
       <div class="member-name-row">
         <h2 class="member-name">Aidan Ronan</h2>
-        <a href="https://www.linkedin.com/in/aidan-ronan-97a610402/" class="member-linkedin" target="_blank" rel="noopener noreferrer" aria-label="Connect with Aidan Ronan on LinkedIn">
-          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
-          Connect on LinkedIn
-        </a>
+        <a href="https://www.linkedin.com/in/aidan-ronan-97a610402/" class="member-linkedin" target="_blank" rel="noopener noreferrer" aria-label="Connect with Aidan Ronan on LinkedIn"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn<span class="member-linkedin-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
+    <figure class="member-photo"><div class="member-photo-img">
+      <img src="aidan-ronan.jpg" alt="Aidan Ronan, Founder and Chief Executive Officer of Bayfall Morrigan" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+      <span class="member-photo-placeholder" style="display:none;">Photo</span>
+    </div></figure>
     <div class="member-bio">
       <p>I’m Aidan Ronan, founder and CEO of Bayfall Morrigan. I oversee the firm’s research, model development, validation, and deployment.</p>
       <p>Before entering the markets, I ran a consumer brand handling international contracts, cash flow, and fulfillment. Running that business taught me to be careful about assumptions, particularly when real money and other people’s commitments depended on them.</p>
@@ -745,21 +764,19 @@ footer {
   </div>
 </section>
 
-<!-- AARON GREYLING - lower band, photo right -->
+<!-- AARON GREYLING - head full width; bio left, portrait right -->
 <section class="member member--aaron" id="aaron-greyling">
-  <div class="member-media">
-    <div class="member-photo">
-      <img src="aaronphoto.jpg" alt="Aaron Greyling, Co-Founder and Head of Relations of Bayfall Morrigan" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-      <span class="member-photo-placeholder" style="display:none;">Photo</span>
-    </div>
-  </div>
-  <div class="member-text">
+  <div class="member-inner">
     <div class="member-head">
       <p class="member-label"><span class="member-num">02</span><span>Co-Founder &nbsp;|&nbsp; Head of Relations</span></p>
       <div class="member-name-row">
         <h2 class="member-name">Aaron Greyling</h2>
       </div>
     </div>
+    <figure class="member-photo"><div class="member-photo-img">
+      <img src="aaronphoto.jpg" alt="Aaron Greyling, Co-Founder and Head of Relations of Bayfall Morrigan" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+      <span class="member-photo-placeholder" style="display:none;">Photo</span>
+    </div></figure>
     <div class="member-bio">
       <p>Our senior advisor is my grandfather. My family has been involved in private ventures across several continents for five decades. I grew up around the people responsible for those businesses and became involved in their work at an early age.</p>
       <p>I learned much of what I know about agreements by being part of the conversations that led to them. The written terms matter, but understanding the people involved matters just as much. What someone says they want and what they are actually trying to achieve are often different things. I’ve spent much of my life learning to recognize that difference.</p>
