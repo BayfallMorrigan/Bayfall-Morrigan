@@ -1124,177 +1124,6 @@ body {
   opacity: 0.6;
 }
 
-/* SYSTEMS */
-.structures {
-  padding: 0;
-  background: #ffffff;
-  border-top: 1px solid var(--rule);
-  border-bottom: none;
-}
-
-.structures-intro {
-  padding: 96px 64px 80px;
-}
-
-.section-label {
-  font-family: var(--body);
-  font-size: 11px;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: rgba(8,8,8,0.4);
-  margin-bottom: 24px;
-}
-
-.structures-heading {
-  font-family: var(--display);
-  font-size: clamp(32px, 3.5vw, 52px);
-  font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: 0.01em;
-  margin-bottom: 32px;
-  color: var(--black);
-  max-width: 900px;
-}
-
-.structures-note {
-  font-family: var(--body);
-  font-size: 16px;
-  color: var(--black);
-  line-height: 2;
-  opacity: 0.7;
-  max-width: 760px;
-}
-
-.product-card {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-  min-height: 380px;
-  background: #f3f2f0;
-}
-
-.product-card-dark {
-  background: var(--black) !important;
-  border-top: 1px solid var(--rule-dk);
-  border-bottom: 1px solid var(--rule-dk);
-}
-
-.product-card-left {
-  padding: 72px 64px;
-  border-right: 1px solid var(--rule);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  position: relative;
-  overflow: hidden;
-}
-
-.product-card-dark .product-card-left { border-right-color: var(--rule-dk); }
-
-.product-card-left-inner {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-}
-
-.product-name-row {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 18px;
-}
-
-.product-tag {
-  font-family: var(--body);
-  font-size: 10px;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: var(--black);
-  display: inline-block;
-  border: 1px solid var(--black);
-  padding: 7px 16px;
-  white-space: nowrap;
-}
-
-.product-card-dark .product-tag {
-  color: rgba(255,255,255,0.55);
-  border-color: rgba(255,255,255,0.4);
-}
-
-.product-name {
-  font-family: var(--display);
-  font-size: clamp(34px, 3.5vw, 54px);
-  font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: 0.01em;
-  color: var(--black);
-}
-
-.product-card-dark .product-name { color: var(--white); }
-
-.product-desc {
-  font-family: var(--body);
-  font-size: 16px;
-  color: var(--black);
-  line-height: 2;
-  opacity: 0.65;
-  max-width: 400px;
-}
-
-.product-card-dark .product-desc { color: var(--white); opacity: 0.5; }
-
-.product-card-right {
-  padding: 0 64px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.product-spec-group {
-  padding: 30px 0;
-  border-bottom: 1px solid var(--rule);
-}
-
-.product-card-dark .product-spec-group { border-bottom-color: var(--rule-dk); }
-.product-spec-group:last-child { border-bottom: none; }
-
-.product-spec-label {
-  font-family: var(--body);
-  font-size: 10px;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--mid);
-  display: block;
-  margin-bottom: 8px;
-}
-
-.product-card-dark .product-spec-label { color: rgba(255,255,255,0.28); }
-
-.product-spec-value {
-  font-family: var(--display);
-  font-size: clamp(20px, 1.8vw, 26px);
-  font-weight: 400;
-  color: var(--black);
-  line-height: 1.25;
-  letter-spacing: 0.01em;
-  margin-bottom: 6px;
-}
-
-.product-card-dark .product-spec-value { color: var(--white); }
-
-.product-spec-sub {
-  font-family: var(--body);
-  font-size: 14px;
-  color: var(--black);
-  opacity: 0.55;
-  line-height: 1.85;
-}
-
-.product-card-dark .product-spec-sub { color: var(--white); opacity: 0.38; }
-
 /* CONTACT */
 .contact {
   background: var(--black);
@@ -1501,12 +1330,6 @@ footer {
   .evolution-divider { grid-row: auto; width: 100%; height: 1px; margin: 64px 0; }
   .evolution-divider::after { content: '\2193'; padding: 0 16px; }
 
-  .structures-intro { padding: 72px 32px 60px; }
-  .product-card { grid-template-columns: 1fr; min-height: auto; }
-  .product-card-left { padding: 52px 32px; border-right: none; border-bottom: 1px solid var(--rule); min-height: 280px; }
-  .product-card-dark .product-card-left { border-bottom-color: var(--rule-dk); }
-  .product-card-right { padding: 0 32px; }
-  .product-spec-group { padding: 28px 0; }
 
   .contact { grid-template-columns: 1fr; gap: 60px; padding: 88px 32px; }
   footer { padding: 24px 32px; flex-direction: column; gap: 14px; text-align: center; }
@@ -1573,9 +1396,6 @@ footer {
   .evolution-divider { margin: 52px 0; }
   .evo-col-heading { font-size: clamp(24px, 7vw, 32px); }
 
-  .structures-intro { padding: 52px 20px 48px; }
-  .product-card-left { padding: 48px 20px; }
-  .product-card-right { padding: 0 20px; }
 
   .contact { padding: 60px 20px; gap: 48px; }
   .contact-heading { font-size: clamp(26px, 8vw, 38px); }
@@ -1607,12 +1427,12 @@ footer {
 })();
 </script>
 <script>
-/* Section addresses. Homepage sections use clean addresses (/method, /systems, ...) instead of "#method".
+/* Section addresses. Homepage sections use clean addresses (/method, /contact, ...) instead of "#method".
    Clicking a section link scrolls to the section and shows its clean address.
    Visiting a section address directly loads its small redirect page (method.html, ...), which returns here
    as "/#method"; this script then scrolls to the section and restores the clean address "/method". */
 (function () {
-  var SECTIONS = { 'about': 'about', 'method': 'method', 'model-integrity': 'anchor', 'systems': 'systems', 'contact': 'contact' };
+  var SECTIONS = { 'about': 'about', 'method': 'method', 'model-integrity': 'anchor', 'contact': 'contact' };
   var BY_ID = {};
   for (var k in SECTIONS) BY_ID[SECTIONS[k]] = k;
   var local = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
@@ -1741,7 +1561,6 @@ footer {
     <nav class="site-nav">
       <a href="/method">Method</a>
       <a href="/model-integrity">Model Integrity</a>
-      <a href="/systems">Systems</a>
       <a href="team">Team</a>
       <a href="writing">Writing</a>
       <a href="/contact">Contact</a>
@@ -1754,7 +1573,6 @@ footer {
   <nav class="mobile-menu" id="mobile-menu">
     <a href="/method" onclick="closeMenu()">Method</a>
     <a href="/model-integrity" onclick="closeMenu()">Model Integrity</a>
-    <a href="/systems" onclick="closeMenu()">Systems</a>
     <a href="team" onclick="closeMenu()">Team</a>
     <a href="writing" onclick="closeMenu()">Writing</a>
     <a href="/contact" onclick="closeMenu()">Contact</a>
@@ -1958,83 +1776,6 @@ footer {
       </div>
     </div>
   </section>
-
-<!-- SYSTEMS -->
-<section class="structures" id="systems">
-  <div class="structures-intro">
-    <p class="section-label">Systems</p>
-    <h2 class="structures-heading">The research and production environment consists of independent, thesis-driven models.</h2>
-    <p class="structures-note">Each system advances independently through our validation lifecycle, from structural specification and historical testing to live forward validation and complete simulation characterization. Risk parameters, position sizing, and capacity limits are derived natively from each mechanism rather than arbitrarily imposed on them. Once deployed, each model stands alone as a discrete operational system. Specific logic remains proprietary.</p>
-  </div>
-
-  <div class="product-card">
-    <div class="product-card-left">
-      <div class="product-card-left-inner">
-        <div class="product-name-row">
-          <h3 class="product-name">Kill&nbsp;Window</h3>
-          <span class="product-tag">Operational</span>
-        </div>
-        <p class="product-desc">A momentum reentry model. When short-term direction aligns with the prevailing intraday trend, the model monitors the initial pullback to a short-term structural level. It enters when the retest holds, where recent participants defend their positions. The execution window is deliberately brief, which caps its capacity; the model targets thin, fast-moving equities where outsized volume induces adverse market impact. It operates a contained book, constraining deployable capital, not its structural performance.</p>
-      </div>
-    </div>
-    <div class="product-card-right">
-      <div class="product-spec-group">
-        <span class="product-spec-label">Class</span>
-        <p class="product-spec-value">Momentum reentry</p>
-        <p class="product-spec-sub">A system class focused on reentering directional movement after temporary structural retracements.</p>
-      </div>
-      <div class="product-spec-group">
-        <span class="product-spec-label">Target</span>
-        <p class="product-spec-value">Structural continuation</p>
-        <p class="product-spec-sub">Captures trend continuation immediately following a validated structural retracement.</p>
-      </div>
-      <div class="product-spec-group">
-        <span class="product-spec-label">Status</span>
-        <p class="product-spec-value">Fully operational</p>
-        <p class="product-spec-sub">Verified under live conditions and characterized via simulation.</p>
-      </div>
-      <div class="product-spec-group">
-        <span class="product-spec-label">Anchor</span>
-        <p class="product-spec-value">Price structure</p>
-        <p class="product-spec-sub">Short-term levels treated as decision points for the participants who established them.</p>
-      </div>
-    </div>
-  </div>
-
-<div class="product-card product-card-dark">
-    <div class="product-card-left">
-      <div class="product-card-left-inner">
-        <div class="product-name-row">
-          <h3 class="product-name">Operation&nbsp;Echo</h3>
-          <span class="product-tag">In Development</span>
-        </div>
-        <p class="product-desc">An intraday system that trades equities whose observed response to order flow has become directionally asymmetric. It measures how a given name's own order flow moves price in each direction, and enters once that asymmetry is present and stable and the move has begun. Positions are built and unwound deliberately over minutes, and held only while the condition that justified entry remains observably true.</p>
-      </div>
-    </div>
-    <div class="product-card-right">
-      <div class="product-spec-group">
-        <span class="product-spec-label">Class</span>
-        <p class="product-spec-value">Intraday response-asymmetry trading</p>
-        <p class="product-spec-sub">A system class that acts on how a name's price reacts to order flow, not on a view of where price should go.</p>
-      </div>
-      <div class="product-spec-group">
-        <span class="product-spec-label">Methodology</span>
-        <p class="product-spec-value">Market response measurement</p>
-        <p class="product-spec-sub">Quantifies the name's own reaction to aggressive flow, live from the session, rather than inferring it from price charts.</p>
-      </div>
-      <div class="product-spec-group">
-        <span class="product-spec-label">Target</span>
-        <p class="product-spec-value">Persistent directional flow-to-price asymmetry</p>
-        <p class="product-spec-sub">Names where aggressive flow in one direction moves price materially more than equal flow in the other, and where that imbalance holds rather than flickers.</p>
-      </div>
-      <div class="product-spec-group">
-        <span class="product-spec-label">Status</span>
-        <p class="product-spec-value">Research phase</p>
-        <p class="product-spec-sub">Pre-build. Measurement design and regime characterization underway.</p>
-      </div>
-    </div>
-  </div>
-</section>
 
   <!-- CONTACT -->
   <section class="contact" id="contact">
